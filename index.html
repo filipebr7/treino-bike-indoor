@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treino Bike</title>
+<meta name="claude:search" content="Aplicativo de treino para bike indoor com estrada em 3D. A velocidade da bike move um ciclista por serra, litoral e cerrado, com frequência cardíaca, cadência, tempo, distância, inclinação e histórico de sessões. Simulador de ciclismo no estilo Zwift, com painéis de placa de estrada.">
+<meta name="theme-color" content="#0a5a3c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="cena" aria-label="Estrada em 3D que avança com a velocidade da bike"></canvas>
+<header>
+  <button class="sens" id="bFC">Polar H10<small id="sFC">Conectar</small></button>
+  <button class="sens" id="bBike">Bike<small id="sBike">Conectar</small></button>
+  <nav><button id="bPaisagem">Paisagem</button><button id="bSessoes">Sessões</button><button id="bAjustes">Ajustes</button><button id="bTela">Tela cheia</button></nav>
+</header>
+<div id="aviso" role="status"></div>
+<div id="rodape">
+  <div class="acoes">
+    <button class="p" id="bIniciar">Iniciar treino</button><button class="p" id="bPausa" hidden>Pausar</button>
+    <button id="bFim" hidden>Finalizar</button><button id="bDemo">Simular sensores</button>
+  </div>
+  <section class="placa" id="placa" aria-label="Treino ao vivo">
+    <div class="m vel"><b id="vKmh">--</b><span>km/h</span></div>
+    <div class="m"><b id="vRPM">--</b><span>RPM</span></div>
+    <div class="m fc"><b id="vFC">--</b><span>bpm</span><div class="zonas" id="zonas"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div></div>
+    <div class="m"><b id="vTempo">0:00</b><span>tempo</span></div>
+    <div class="m"><b id="vDist">0,00</b><span>km</span></div>
+    <div class="rota"><div><strong id="vPais"></strong> <strong id="vIncl"></strong> <span id="inclina"></span></div><canvas id="perfil" role="img" aria-label="Relevo dos próximos 2 quilômetros"></canvas></div>
+  </section>
+</div>
+
+<dialog id="dPaisagem"><h2>Paisagem</h2>
+  <fieldset id="oPerc0"><legend>Percurso</legend><fieldset class="op" id="oPerc"></fieldset></fieldset>
+  <p class="rot" id="travaPerc" hidden>O percurso só muda depois de finalizar o treino.</p>
+  <fieldset><legend>Horário</legend><div class="op" id="oHora"></div></fieldset>
+  <fieldset><legend>Câmera</legend><div class="op" id="oCam"></div></fieldset>
+  <p class="linha"><button class="p" data-fecha>Pronto</button></p>
+</dialog>
+<dialog id="dLista"><h2>Sessões</h2><div id="lista"></div>
+  <p class="linha"><button id="bBackup">Salvar backup</button><button id="bImportar">Restaurar backup</button><button class="p" data-fecha>Fechar</button></p>
+  <input type="file" id="arq" accept=".json,application/json" hidden></dialog>
+<dialog id="dAjustes"><form method="dialog"><h2>Ajustes</h2>
+  <label for="iMax">FC máxima (bpm), usada nas zonas</label><input id="iMax" type="number" min="100" max="230" inputmode="numeric">
+  <label for="iCirc">Circunferência da roda virtual (mm)</label><input id="iCirc" type="number" min="100" max="4000" inputmode="numeric">
+  <p class="linha"><button class="p" id="bSalvarAj">Salvar</button></p></form></dialog>
+<dialog id="dFim"><form method="dialog"><h2>Treino finalizado</h2>
+  <label for="iEsf">Esforço percebido (1 a 10)</label><select id="iEsf"><option value="">Não informar</option></select>
+  <label for="iNota">Observações</label><textarea id="iNota" rows="3" placeholder="Carga usada, como se sentiu"></textarea>
+  <p class="linha"><button class="p">Salvar sessão</button></p></form></dialog>
+<dialog id="dSessao"><div id="cSessao"></div></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
